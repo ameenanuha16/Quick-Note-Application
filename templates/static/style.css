@@ -1,0 +1,142 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    color: #20251f;
+    background: #f3f5f0;
+}
+
+.container {
+    width: min(900px, 92%);
+    margin: auto;
+    padding: 48px 0;
+}
+
+.top {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 34px;
+}
+
+.logo {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    border-radius: 18px 8px;
+    color: white;
+    background: #45634c;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.eyebrow {
+    color: #718173;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+h1 {
+    margin: 0;
+    font-size: 40px;
+}
+
+.subtitle {
+    color: #70796f;
+}
+
+.write-card, .note-card, .empty-state {
+    background: white;
+    border: 1px solid #e5e9e1;
+    border-radius: 18px;
+    padding: 25px;
+    box-shadow: 0 8px 28px #2232230d;
+}
+
+textarea {
+    width: 100%;
+    min-height: 145px;
+    padding: 16px;
+    border: 1px solid #dce2d8;
+    border-radius: 12px;
+    font-size: 15px;
+}
+
+.form-bottom {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 15px;
+}
+
+button {
+    border: none;
+    cursor: pointer;
+    padding: 12px 18px;
+    border-radius: 10px;
+    color: white;
+    background: #45634c;
+    font-weight: bold;
+}
+
+.saved-section {
+    margin-top: 42px;
+}
+
+.section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.count {
+    color: #45634c;
+}
+
+.notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 15px;
+}
+
+.note-card {
+    margin-top: 15px;
+}
+
+.note-card p {
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.delete-button {
+    background: #9a5149;
+}
+
+.empty-state {
+    text-align: center;
+}
+
+footer {
+    margin-top: 45px;
+    text-align: center;
+    color: #8a9287;
+}
+
+@media (max-width: 520px) {
+    .container {
+        padding-top: 25px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    .form-bottom {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
