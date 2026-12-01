@@ -22,6 +22,7 @@ def create_table():
     """)
     connection.commit()
     connection.close()
+    create_table()
 
 
 @app.route("/", methods=["GET", "POST"])
