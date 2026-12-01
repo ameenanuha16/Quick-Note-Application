@@ -3,6 +3,7 @@ import sqlite3
 from pathlib import Path
 
 app = Flask(__name__)
+
 DATABASE = Path(__file__).with_name("notes.db")
 
 
@@ -22,7 +23,10 @@ def create_table():
     """)
     connection.commit()
     connection.close()
-    create_table()
+
+
+# Create the database table when the app starts
+create_table()
 
 
 @app.route("/", methods=["GET", "POST"])
@@ -53,12 +57,15 @@ def home():
 @app.route("/delete/<int:note_id>", methods=["POST"])
 def delete_note(note_id):
     connection = get_db_connection()
-    connection.execute("DELETE FROM notes WHERE id = ?", (note_id,))
+    connection.execute(
+        "DELETE FROM notes WHERE id = ?",
+        (note_id,)
+    )
     connection.commit()
     connection.close()
+
     return redirect(url_for("home"))
 
 
 if __name__ == "__main__":
-    create_table()
-    app.run(debug=True)
+    app.run(debug=False)
